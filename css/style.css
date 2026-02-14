@@ -1,0 +1,197 @@
+:root {
+    --bg-color: #121212;
+    --text-color: #e0e0e0;
+    --accent-color: #ff4d4d; /* Rojo suave */
+    --font-title: 'Great Vibes', cursive;
+    --font-body: 'Montserrat', sans-serif;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: var(--font-body);
+    overflow-x: hidden;
+}
+
+/* --- HERO SECTION --- */
+.hero {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background: radial-gradient(circle, #2a2a2a 0%, #000000 100%);
+}
+
+.hero h1 {
+    font-family: var(--font-title);
+    font-size: 5.5rem;
+    margin: 0;
+    font-weight: 400;
+    text-shadow: 0 0 16px rgba(255, 77, 77, 0.5);
+    animation: fadeIn 2s ease-in;
+}
+
+.scroll-indicator {
+    font-size: 2rem;
+    margin-top: 20px;
+    animation: bounce 2s infinite;
+}
+
+/* --- MEMORY SECTION --- */
+.memory {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    padding: 20px;
+    opacity: 0; /* Oculto al principio para el efecto fade-in */
+    transition: opacity 1s ease-out, transform 1s ease-out;
+    transform: translateY(50px);
+}
+
+.memory.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.photo-container img {
+    max-width: 100%;
+    max-height: 80vh;
+    border-radius: 10px;
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.1);
+    transition: transform 0.3s;
+}
+
+.photo-container img:hover {
+    transform: scale(1.02);
+}
+
+.text-container {
+    max-width: 400px;
+    padding: 20px;
+}
+
+.text-container h2 {
+    font-family: var(--font-title);
+    font-size: 2.5rem;
+    color: var(--accent-color);
+}
+
+.date {
+    display: block;
+    margin-top: 15px;
+    font-size: 0.9rem;
+    opacity: 0.6;
+    letter-spacing: 2px;
+}
+
+/* Alternar orden imagen/texto en escritorio */
+.memory.reverse {
+    flex-direction: row-reverse;
+}
+
+/* --- COUNTDOWN --- */
+.countdown-section {
+    height: 80vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: #000;
+    text-align: center;
+}
+
+.timer {
+    display: flex;
+    gap: 20px;
+    font-family: var(--font-title);
+    font-size: 1.5rem;
+    margin: 30px 0;
+}
+
+.timer span {
+    display: block;
+    font-size: 3rem;
+    color: var(--accent-color);
+}
+
+/* --- RESPONSIVE (MÓVIL) --- */
+@media (max-width: 768px) {
+    .memory, .memory.reverse {
+        flex-direction: column;
+        text-align: center;
+        justify-content: center;
+    }
+    
+    .hero h1 { font-size: 2.5rem; }
+    
+    .photo-container img {
+        max-height: 50vh;
+        margin-bottom: 20px;
+    }
+}
+
+/* --- ANIMACIONES --- */
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% {transform: translateY(0);}
+    40% {transform: translateY(-10px);}
+    60% {transform: translateY(-5px);}
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* Estilos para el video dentro del contenedor */
+.photo-container video {
+    width: 100%;           /* Ocupa todo el ancho disponible */
+    max-width: 600px;      /* Que no sea gigante en PC */
+    border-radius: 10px;   /* Bordes redondeados igual que las fotos */
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.1);
+    display: block;        /* Elimina espacios extraños abajo */
+    object-fit: cover;     /* Asegura que rellene bien el espacio */
+}
+
+/* --- BOTÓN DE MÚSICA --- */
+.music-btn {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    z-index: 1000; /* Siempre encima de todo */
+    background: rgba(255, 255, 255, 0.1); /* Efecto cristal (Glassmorphism) */
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: white;
+    padding: 12px 24px;
+    border-radius: 50px;
+    font-family: var(--font-body);
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+}
+
+.music-btn:hover {
+    background: rgba(255, 77, 77, 0.8); /* Se pone rojo al pasar el mouse */
+    transform: scale(1.05);
+}
+
+/* Animación opcional: que vibre suavemente para llamar la atención */
+@keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(255, 77, 77, 0.7); }
+    70% { box-shadow: 0 0 0 10px rgba(255, 77, 77, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(255, 77, 77, 0); }
+}
+
+.music-btn.playing {
+    animation: pulse 2s infinite;
+    background: rgba(255, 77, 77, 0.2);
+    border-color: var(--accent-color);
+}
